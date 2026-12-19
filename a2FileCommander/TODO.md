@@ -1,7 +1,7 @@
 # A2 File Cmd — feuille de route
 
 État réconcilié le **25 octobre 2026**. Dernière version publiée :
-[0.9.8](https://github.com/habib256/a2filecmd/releases/tag/v0.9.8),
+[0.9.8](https://github.com/habib256/tool4pom2/tree/4d413142366669e0d7f0862f6cf9527a0939c064),
 18 octobre 2026. Mini et ProDOS partagent le numéro de version ;
 `make mini` ne partage pas `src/a2fc.c`.
 

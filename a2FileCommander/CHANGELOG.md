@@ -168,7 +168,7 @@ vulnerable to power loss.
   byte-preservation regressions for all four closes, empty and nonempty
   sources, and existing or absent destinations; retain both CPU layout guards.
 
-[Full changelog](https://github.com/habib256/a2filecmd/compare/v0.9.9...v1.0).
+[Full changelog](https://github.com/habib256/tool4pom2/compare/e5288b50d0bed9b50fd4badb617fc9743aaf6f90...70d60f4449857016d14150433fe7f2e652250b23).
 
 ## [0.9.9] — 2026-10-25
 
@@ -188,7 +188,7 @@ vulnerable to power loss.
   clean up failed starts and stop only the process owned by the bench.
   Add hardware-setup and persistence-failure regression coverage.
 
-[Full changelog](https://github.com/habib256/a2filecmd/compare/v0.9.8...v0.9.9).
+[Full changelog](https://github.com/habib256/tool4pom2/compare/4d413142366669e0d7f0862f6cf9527a0939c064...e5288b50d0bed9b50fd4badb617fc9743aaf6f90).
 
 ## [0.9.8] — 2026-10-18
 
@@ -197,7 +197,7 @@ vulnerable to power loss.
 - Accept S-C Assembler text with repeated control characters, while retaining
   checks that prevent ambiguous or malformed files from claiming another reader.
 
-[Full changelog](https://github.com/habib256/a2filecmd/compare/v0.9.7...v0.9.8).
+[Full changelog](https://github.com/habib256/tool4pom2/compare/22e35a6b26b232a895be0400a51dc400520893fa...4d413142366669e0d7f0862f6cf9527a0939c064).
 
 ## [0.9.7] — 2026-10-13
 
@@ -205,7 +205,7 @@ vulnerable to power loss.
 - More image controls: Newsroom inversion/mirrors, pixmap rotation/zoom and backdrop previews.
 - Broader legacy-reader detection and direct DOS support, expanded menus and regression coverage.
 
-[Full changelog](https://github.com/habib256/a2filecmd/blob/v0.9.7/CHANGELOG.md#097-in-detail).
+[Full changelog](https://github.com/habib256/tool4pom2/blob/22e35a6b26b232a895be0400a51dc400520893fa/CHANGELOG.md#097-in-detail).
 
 ## 0.9.7 in detail
 
@@ -607,7 +607,7 @@ vulnerable to power loss.
   disposable POM2 benches, a generated MCS demonstration and source notices.
   WOZ and Pinball support are excluded from this work.
 
-## [0.9.6](https://github.com/habib256/a2filecmd/releases/tag/v0.9.6) — 2026-10-07
+## [0.9.6](https://github.com/habib256/tool4pom2/tree/d89e39ef7ff1d5e299b24310ab142f5e31e8926b) — 2026-10-07
 
 A data-safety and reliability update, with no new format. Two bug hunts
 of the whole program, nine then six reviewers, and their corrections.
@@ -622,11 +622,11 @@ of the whole program, nine then six reviewers, and their corrections.
   Mini handle more errors without losing state.
 - Demonstrations and documentation now match the shipped behavior.
 
-Automated qualification and remaining limits: [qualification report](https://github.com/habib256/a2filecmd/blob/v0.9.6/docs/QUALIFICATION-0.9.6.md).
+Automated qualification and remaining limits: [qualification report](https://github.com/habib256/tool4pom2/blob/d89e39ef7ff1d5e299b24310ab142f5e31e8926b/docs/QUALIFICATION-0.9.6.md).
 Physical hardware testing remains pending; a power cut during a physical
 write is not covered by an atomicity guarantee.
 
-[Full changelog](https://github.com/habib256/a2filecmd/blob/v0.9.6/CHANGELOG.md#096-in-detail).
+[Full changelog](https://github.com/habib256/tool4pom2/blob/d89e39ef7ff1d5e299b24310ab142f5e31e8926b/CHANGELOG.md#096-in-detail).
 
 ## 0.9.6 in detail
 
@@ -1265,7 +1265,7 @@ New formats with a viewer:
 - 190 bytes regained in the resident (MAIN 466 bytes free on 65C02, 865 on
   6502), with no change in behaviour.
 
-[Full changelog](https://github.com/habib256/a2filecmd/compare/v0.8.9...v0.9.0)
+[Full changelog](https://github.com/habib256/tool4pom2/compare/99cd29eb698870b62c1348bdcfbf008a6ea325ff...2b3a6de489def2e1183a45601c477d9f028549af)
 
 ## [0.8.9] - 2026-09-17
 
@@ -1481,14 +1481,14 @@ New formats with a viewer:
 - Included a printable English PDF manual with a clickable contents page and bookmarks.
 - Added CPU-specific POM2 benches and host tests covering malformed allocation, real file deletion, reversed and partially processed indices, image bitmaps, failed writes, rollback, cancellation and memory bounds. Source comments and the SDK guide are in English.
 
-## [0.7](https://github.com/habib256/a2filecmd/releases/tag/v0.7) — 2026-09-09
+## [0.7](https://github.com/habib256/tool4pom2/tree/a3bb0b6c5da9d15410f8cb5885f96e8f834db5ec) — 2026-09-09
 
 - Changed the title page: each build names itself (`- 65C02`, *ENHANCED Apple IIe* / `- 6502`, *UNENHANCED Apple IIe*, no mouse) so one knows which build booted.
 - Fixed the HGR viewer leaving an RGB card (Le Chat Mauve, Video-7) in a mode it never asked for: raising AN3 clocked the card's mode latch with 80COL off, so two HGR pictures in a row drifted it to BW560; it is now clocked to COL140, its power-on state.
 - Fixed both DHGR viewers on machines where a directory read shares memory ProDOS does not promise to leave alone (an Apple //c, seen on POM2): a raw DHGR page was refused as `not an image` and a packed one (`.RLE`) hung the viewer, because their auxiliary plane was filled with `$2000-$3FFF` routed to the auxiliary bank; both now decode in main memory and move the plane across with `AUXMOVE`.
 - Fixed a phantom mouse click at start-up: the first reading of the mouse reported the button held down at the top-left corner, which the viewer took for an Escape and, at the root, dropped to the volume list. The launcher now primes the mouse once so the false press is discarded. Most visible on an Apple //c and on any machine with an AppleMouse, where every picture and menu bounced back to the volumes.
 
-## [0.6.8](https://github.com/habib256/a2filecmd/releases/tag/v0.6.8) — 2026-09-09
+## [0.6.8](https://github.com/habib256/tool4pom2/tree/e118ee9428b70ec42b6334bcab66df7f785fdfbd) — 2026-09-09
 
 - Added a 6502 build for the unenhanced Apple IIe (`A2FILECMD-6502.*`, `make disk ARCH=6502` with cc65 master): the same program, keyboard only — no mouse driver. Both builds are made and published together.
 - Added `IMGHGR/` at the root of the `.2mg`: nine HGR pictures from POM1, to leaf through with the arrows.
@@ -1500,9 +1500,9 @@ New formats with a viewer:
 - Fixed the DHGR test card in `DEMO/`: twelve of its sixteen bands showed as vertical stripes (a repeated byte is not a solid colour); the bench now checks the rendered picture, not only memory.
 - Fixed the Binary II extractor leaving the other panel stale: the extracted files now appear in it at once.
 
-[Full changelog](https://github.com/habib256/a2filecmd/compare/v0.6.7...v0.6.8)
+[Full changelog](https://github.com/habib256/tool4pom2/compare/cd02b5cc2378ec538e2ea59d93a348b9490077fe...e118ee9428b70ec42b6334bcab66df7f785fdfbd)
 
-## [0.6.7](https://github.com/habib256/a2filecmd/releases/tag/v0.6.7) — 2026-09-08
+## [0.6.7](https://github.com/habib256/tool4pom2/tree/cd02b5cc2378ec538e2ea59d93a348b9490077fe) — 2026-09-08
 
 - Added VDrive: two ProDOS volumes served over a Super Serial Card (or a //c's port 2) at 115 200 bps by ADTPro, `veserver.py` or surl-server, with the ADTPro VSDrive protocol; installed for the session, like Ammonoid. The driver (`src/vsdrive.s`) lives in the language card behind a page-3 thunk; its buffer accesses go through page 3 with bank 1 switched in, because ProDOS's `GBUF` targeted by `ON_LINE` is in bank 1 (the remote volume used to appear under the floppy's name); and it installs a ProDOS interrupt handler (`ALLOC_INTERRUPT`) so a DCD drop behind a real modem no longer ends in `RESTART SYSTEM - $01`. `bench/vdrive.py` runs it on POM2 (`pom2_playtest --ssc`, six checks).
 - Added a full-width progress bar to copy, move and delete (forty cells, a counter and the byte count, redrawn only when it changes); ESC interrupts them (the partial file is removed and `Interrupted: x of y` is shown), and the panels update file by file without rereading the disk (`drop_entry`). To make room, the string literals of the EDIT, MUSIC, MENU, IMGFS, DOS33, DELETE and ATTR overlays became named arrays in their own segment, returning about 600 bytes to the resident. `bench/ops.py`, seven checks.
@@ -1510,26 +1510,26 @@ New formats with a viewer:
 - Fixed ShrinkIt extraction after viewing HGR/DHGR images: the LZW dictionary no longer overwrites main memory through the graphics banking switches.
 - Fixed extraction progress: show each file from the start, with its archive position, progress bar and extracted byte count.
 
-[Full changelog](https://github.com/habib256/a2filecmd/compare/v0.6.6...v0.6.7)
+[Full changelog](https://github.com/habib256/tool4pom2/compare/3e36bdc30922c01b63c88644883cc3cfdb5cdbf2...cd02b5cc2378ec538e2ea59d93a348b9490077fe)
 
-## [0.6.6](https://github.com/habib256/a2filecmd/releases/tag/v0.6.6) — 2026-09-08
+## [0.6.6](https://github.com/habib256/tool4pom2/tree/3e36bdc30922c01b63c88644883cc3cfdb5cdbf2) — 2026-09-08
 
 - Added ShrinkIt (`.SHK`, stored/LZW/1/LZW/2) extraction (`UNSHRINK.PLG`, the LZW core in assembly running from auxiliary memory) and Binary II (`.BNY`) extraction (`BINARY2.PLG`) with the ProDOS file attributes.
 - Added readable Applesoft listings (`BASLIST.PLG`), an AppleWorks word-processing viewer (`AWP.PLG`), byte comparison (`COMPARE.PLG`) and text search (`SEARCH.PLG`): six more overlays built on the SDK model, each with its own bench (`bench/shk.py`, `bny.py`, `awp.py`, `find.py`).
 - Added the bare floppy and the bootable 32 MB `.2mg` (`/A2FILEHD`) with a complete `DEMO/` collection; floppy images now carry the program without demos, and `tools/mkvolume.py` writes ProDOS tree files.
 - Fixed launching and returning from a program installed in any directory: the launcher keeps the prefix (or rebuilds it from the path ProDOS leaves at `$0280`), and the formatter and `RUN` start from the program's own directory (`bench/subdir.py`). A `.2MG` whose size is not a multiple of 512 bytes now opens as a directory.
 
-[Full changelog](https://github.com/habib256/a2filecmd/compare/v0.6.1...v0.6.6)
+[Full changelog](https://github.com/habib256/tool4pom2/compare/fb0c5aa4f6b83534cc2409b86119920679ea5987...3e36bdc30922c01b63c88644883cc3cfdb5cdbf2)
 
-## [0.6.1](https://github.com/habib256/a2filecmd/releases/tag/v0.6.1) — 2026-09-08
+## [0.6.1](https://github.com/habib256/tool4pom2/tree/fb0c5aa4f6b83534cc2409b86119920679ea5987) — 2026-09-08
 
 - Fixed DOS 3.3 volume rows overflowing into the neighbouring panel and leaving white squares.
 - Fixed file-info, attribute and launch failures reporting a stale ProDOS error.
 - Added plain-language ProDOS error messages and an English manual.
 
-[Full changelog](https://github.com/habib256/a2filecmd/compare/v0.6...v0.6.1)
+[Full changelog](https://github.com/habib256/tool4pom2/compare/175a94c42ae75c112e405585d448a8ff153f9026...fb0c5aa4f6b83534cc2409b86119920679ea5987)
 
-## [0.6](https://github.com/habib256/a2filecmd/releases/tag/v0.6) — 2026-09-08
+## [0.6](https://github.com/habib256/tool4pom2/tree/175a94c42ae75c112e405585d448a8ff153f9026) — 2026-09-08
 
 - Added floppy image tools (`W`, `DISKIMG.PLG`): write a `.PO`/`.DSK`/`.DO`/`.2MG` to a floppy, read a floppy into a new image, and copy floppy to floppy on a single drive by swapping disks at each pass. Blocks go through `READ_BLOCK`/`WRITE_BLOCK` with buffers in main (`$3400`) and auxiliary (`$2000`) memory, so `/RAM` is rebuilt afterwards; typing `ERASE` guards every write.
 - Added read-only disk-image browsing (`IMGFS.PLG`): RETURN on a `.PO`/`.2MG`/`.DSK`/`.DO` opens it as a directory (subdirectories, `..`, leaving it), and `C` extracts the tagged files to the ProDOS directory of the other panel. The resident block reader (`img_read_block`) handles the DOS 3.3 sector interleave of a `.DSK` and the `.2MG` header; seedling and sapling files (up to 128 KB) are extracted, the rare tree files are refused.
@@ -1540,13 +1540,13 @@ New formats with a viewer:
 - Added the digits `1`..`0` as function keys for the ten buttons of the key bar, Ctrl-T / Ctrl-N to tag or untag everything, and Ctrl-R to reread both panels.
 - Fixed relaunching A2FileCmd from Applesoft (`-A2FILE.SYSTEM`) freezing on a black screen right after the switch to 80 columns. Two causes: crt0, seeing `BASIC.SYSTEM` resident, put the C stack on its `HIMEM` (about `$9600`), in the middle of the code being loaded up to `$BE40`; the stack is now always at `$BF00` (`src/crt0.s`, `src/crt0_loader.s`). And `BASIC.SYSTEM` clears the ProDOS prefix when launching a SYS; the launcher now restores it (`src/loader_mli.s`), so A2FileCmd reopens on its panels instead of the volume list.
 
-[Full changelog](https://github.com/habib256/a2filecmd/compare/v0.5...v0.6)
+[Full changelog](https://github.com/habib256/tool4pom2/compare/fdea76c510cc804f902eba9b09c3526dd3fa402e...175a94c42ae75c112e405585d448a8ff153f9026)
 
-## [0.5](https://github.com/habib256/a2filecmd/releases/tag/v0.5) — 2026-09-07
+## [0.5](https://github.com/habib256/tool4pom2/tree/fdea76c510cc804f902eba9b09c3526dd3fa402e) — 2026-09-07
 
 - Introduced the bootable two-panel ProDOS file manager with batch operations, recursive directory copy, sorting and file attributes.
 - Included text and hex viewers, an 8 KB editor, HGR/DHGR picture browsing and Mockingboard playback.
 - Included mouse navigation, program launching and the ProDOS disk formatter.
 - Fixed issues in the editor, launchers, large directories and shared auxiliary-memory handling.
 
-[Source at v0.5](https://github.com/habib256/a2filecmd/tree/v0.5)
+[Source at v0.5](https://github.com/habib256/tool4pom2/tree/fdea76c510cc804f902eba9b09c3526dd3fa402e)

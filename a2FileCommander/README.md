@@ -9,7 +9,7 @@ From the essentials of DOS3.3 to a complete ProDOS workspace.
 
 [![License: GPL v3](https://img.shields.io/badge/license-GPL_v3-blue.svg)](LICENSE)
 
-**[Try in your browser](https://habib256.github.io/pom2/wasm/?preset=iie&url=https://raw.githubusercontent.com/habib256/tool4pom2/54ed3cec78a77d92095e09af64b9fe746a8e5f05/a2FileCommander/web/A2FILECMD-PRODOS-800K-1.0.po) · [Download](https://github.com/habib256/tool4pom2/releases/latest) · [Read the guide](docs/MANUAL.md) · [PDF guide](docs/A2FILECMD-MANUAL-EN.pdf)**
+**[Try in your browser](https://habib256.github.io/pom2/wasm/?preset=iie&url=https://raw.githubusercontent.com/habib256/tool4pom2/54ed3cec78a77d92095e09af64b9fe746a8e5f05/a2FileCommander/web/A2FILECMD-PRODOS-800K-1.0.po) · [Download](https://github.com/habib256/tool4pom2/releases/latest) · [Read the guide](docs/MANUAL.md) · [PDF guide](https://github.com/habib256/tool4pom2/releases/download/a2filecmd-1.0/A2FILECMD-MANUAL-EN-1.0.pdf)**
 
 The browser demo boots the published 1.0 **800K edition** automatically in
 POM2 WebAssembly on an emulated Apple IIe. Nothing to install.
@@ -131,7 +131,7 @@ explain the protections and remaining limits.
 
 ## Read, build or contribute
 
-- **Use it:** [manual](docs/MANUAL.md), [printable PDF](docs/A2FILECMD-MANUAL-EN.pdf),
+- **Use it:** [manual](docs/MANUAL.md), [printable PDF](https://github.com/habib256/tool4pom2/releases/download/a2filecmd-1.0/A2FILECMD-MANUAL-EN-1.0.pdf),
   [changes](CHANGELOG.md) and [roadmap](TODO.md).
 - **Explore DOS3.3:** [developer guide and measurements](docs/MINI-DOS33.md).
 - **Add a ProDOS tool:** [plugin SDK](sdk/README.md), with an example and build script.

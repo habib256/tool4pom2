@@ -125,7 +125,7 @@ int main(void)
 #endif
 #endif
         cputsxy(4, 15, "Free software under the GNU GPL v3, by Arnaud VERHILLE.");
-        cputsxy(4, 16, "https://github.com/habib256/a2filecmd");
+        cputsxy(4, 16, "https://github.com/habib256/tool4pom2");
         gotoxy(4, 18);
         /* ProDOS: 7-bit year (0-39 = 2000-2039), month 1-12, day 1-31,
          * hour 0-23 -- already in 24-hour form. An out-of-range date means none. */

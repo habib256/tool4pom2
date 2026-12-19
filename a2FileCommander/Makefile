@@ -104,7 +104,8 @@ BENCH_BOOT_NATIVE = BATCH NAV CATALOG OPEN COPY FORMAT HELP TEXT HEX DELETE RUN 
 # through struct A2fcApi. Lower-case source names, upper-case .PLG on disk.
 # A header written `PLUGIN_MAGIC, OVERLAY_BIG,` (one line) is linked as a big
 # overlay ($1B00-$3FFF); `PLUGIN_MAGIC, 0,` as a small one.
-XPLUGINS = $(filter-out ays,$(sort $(basename $(notdir $(wildcard $(SRC)/plugins/*.c)))))
+EDITION_ONLY = ays
+XPLUGINS = $(filter-out $(EDITION_ONLY),$(sort $(basename $(notdir $(wildcard $(SRC)/plugins/*.c)))))
 include config/800k.mk
 XPLG800 = $(patsubst %,$(BUILD)/%.PLG,$(XPLUGINS800))
 # Overlays in the historical compact BOOT regression fixture.

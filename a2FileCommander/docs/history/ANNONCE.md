@@ -29,7 +29,7 @@ It runs under ProDOS 2.4.3 (Bitsy Bye launches it), and it is **free software un
 
 The disk formatter reuses the public-domain ProDOS Hyper-FORMAT routines (Jerry Hewett, 1985) as integrated in ADTPro, so thanks to those authors. Everything was tested in the POM2 emulator, including formatting a blank floppy in an emulated Disk II; feedback from real hardware is very welcome, especially on 5.25" drives and SmartPort devices.
 
-Download and sources: https://github.com/habib256/a2filecmd — the release carries `A2FILECMD-6502.po` and `.dsk` with their SHA-256 sums, and `make disk` rebuilds them from source with nothing but cc65 and Python 3.
+Download and sources: https://github.com/habib256/tool4pom2 — the release carries `A2FILECMD-6502.po` and `.dsk` with their SHA-256 sums, and `make disk` rebuilds them from source with nothing but cc65 and Python 3.
 
 Enjoy, and tell me what you'd like to see next!
 
@@ -45,4 +45,4 @@ Au menu : deux panneaux, tri, marquage de plusieurs fichiers ; copie, déplaceme
 
 Il tourne sous ProDOS 2.4.3, se lance depuis Bitsy Bye, et c'est un logiciel libre sous GNU GPL v3, d'Arnaud Verhille. L'image de disquette 140 Ko démarre directement dessus, avec un dossier DEMO -- deux mires, une fanfare, un texte, un programme Applesoft, tous calculés et non empruntés -- pour tout essayer. Testé dans l'émulateur POM2, formatage compris ; vos retours sur vraies machines sont les bienvenus.
 
-Téléchargement et sources : https://github.com/habib256/a2filecmd
+Téléchargement et sources : https://github.com/habib256/tool4pom2

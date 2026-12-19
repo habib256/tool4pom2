@@ -62,7 +62,7 @@ make test            # lecteurs, fichiers et formatage sur volumes jetables
 make test-merlin     # détection et lecture Merlin sur hôte, 6502 et 65C02
 ```
 
-La première compilation de Viewer, Logo ou MBTracker récupère avec Git le kit Apple II et les sources musicales de Wargalagaii à une [révision fixe de pom2games](https://github.com/habib256/pom2games/tree/1f61b49e52881bcd6ae5341ff7495d84c2a922e4). Le script utilise Python 3.9 ou supérieur, conserve les dépendances dans `.sdk/` et crée le lien local `dev`. Pour compiler hors ligne, indiquez un dépôt local contenant cette révision avec `POM2GAMES_SOURCE=/chemin/absolu/pom2games make sdk`.
+La première compilation de Viewer, Logo ou MBTracker récupère avec Git le kit Apple II et les sources musicales de Wargalagaii à une [révision fixe de pom2games](https://github.com/habib256/pom2games/tree/77cb1c7481ef7434f0c6ec556c4ade4ba63ad7c3). Le script utilise Python 3.9 ou supérieur, conserve les dépendances dans `.sdk/` et crée le lien local `dev`. Pour compiler hors ligne, indiquez un dépôt local contenant cette révision avec `POM2GAMES_SOURCE=/chemin/absolu/pom2games make sdk`.
 
 Le banc POM2 utilise macOS, les ports locaux 6739, 6741, 6743, 6745 et 6835 et `$POM2_ROOT/build/libpom2_core.a` déjà compilée. Par défaut, `POM2_ROOT` vaut `~/src/pom2`.
 Les tests tournent sur les deux architectures. Ils utilisent uniquement des copies temporaires des images de démarrage et des volumes de travail créés pour chaque session.

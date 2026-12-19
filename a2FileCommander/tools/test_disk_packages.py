@@ -51,7 +51,8 @@ class Distribution(unittest.TestCase):
     def test_every_overlay_has_exactly_one_location(self):
         makefile = (ROOT / 'Makefile').read_text()
         native = re.search(r'^PLUGINS = (.+)$', makefile, re.M)[1].split()
-        plugins = [p.stem for p in (ROOT / 'src/plugins').glob('*.c')]
+        from distribution import legacy_plugins
+        plugins = legacy_plugins()
         locations = assignments(native, plugins)
         self.assertEqual(set(locations), set(native) | {n.upper() for n in plugins})
         self.assertEqual(locations['COPY'], 'BOOT')

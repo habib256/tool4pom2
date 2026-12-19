@@ -34,7 +34,7 @@ checks the four images and manual. ProDOS images carry ProDOS 8 2.4.3.
 XL and 800K include BASIC.SYSTEM (John Brooks' free distribution; Apple's
 software) and INTBASIC.SYSTEM v0.9 by Joshua Bell
 (<https://github.com/a2stuff/intbasic>).
-Sources, manual and benches: <https://github.com/habib256/a2filecmd>.
+Sources, manual and benches: <https://github.com/habib256/tool4pom2>.
 """
 
 

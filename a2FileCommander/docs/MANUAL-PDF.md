@@ -1,12 +1,11 @@
 # PDF manual
 
-`A2FILECMD-MANUAL-EN.pdf` is the printable English edition of `MANUAL.md`.
+[A2FILECMD-MANUAL-EN.pdf](https://github.com/habib256/tool4pom2/releases/download/a2filecmd-1.0/A2FILECMD-MANUAL-EN-1.0.pdf) is the printable English edition of `MANUAL.md`.
 The guide (19 pages in the 1.0 edition) starts with DOS3.3, then
 develops the same workflow under ProDOS. Its cover includes a current
 two-panel screenshot and twelve clickable contents entries, followed by section bookmarks, page numbers and
-repeated table headings. The release workflow copies it into `dist/` as
-`A2FILECMD-MANUAL-EN-<version>.pdf`, adds
-its SHA-256 checksum and attaches it to the GitHub release.
+repeated table headings. The 1.0 release hosts the PDF and its checksum.
+Local PDF builds are ignored by Git.
 
 The cover uses the first Markdown image in `MANUAL.md`, currently
 `screenshots/prodos-panels-0.9.6.png`: the 80-column ProDOS XL panels, which

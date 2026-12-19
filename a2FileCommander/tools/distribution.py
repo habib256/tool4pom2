@@ -24,9 +24,15 @@ def xl_name(cpu):
     return image_name('XL-65C02-enhanced' if cpu == '65C02' else 'XL')
 
 
+def legacy_plugins():
+    excluded = re.search(r'^EDITION_ONLY = (.+)$', MAKEFILE, re.M)[1].split()
+    return sorted(p.stem for p in (ROOT / 'src/plugins').glob('*.c')
+                  if p.stem not in excluded)
+
+
 def inventories():
     native = re.search(r'^PLUGINS = (.+)$', MAKEFILE, re.M)[1].split()
-    plugins = [p.stem for p in (ROOT / 'src/plugins').glob('*.c')]
+    plugins = legacy_plugins()
     boot = set(re.search(r'^BENCH_BOOT_NATIVE = (.+)$', MAKEFILE, re.M)[1].split())
     boot.update(re.search(r'^BENCH_BOOT_PLUGINS = \$\(filter ([^,]+),', MAKEFILE, re.M)[1].upper().split())
     complete = set(native) | {p.upper() for p in plugins}

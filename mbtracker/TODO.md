@@ -1,7 +1,7 @@
 # MB TRACKER — work plan
 
 Target: Apple //e enhanced and //c with 128 KB, ProDOS 8, 80 columns, Mockingboard
-(4c on the //c). Format: AYS v1 ([AYSONG_FORMAT.md](https://github.com/habib256/pom2games/blob/1f61b49e52881bcd6ae5341ff7495d84c2a922e4/dev/lib/apple2/AYSONG_FORMAT.md)),
+(4c on the //c). Format: AYS v1 ([AYSONG_FORMAT.md](https://github.com/habib256/pom2games/blob/77cb1c7481ef7434f0c6ec556c4ade4ba63ad7c3/dev/lib/apple2/AYSONG_FORMAT.md)),
 the one the games embed; `dev/tools/audio/aysong.py` is the tests' oracle
 (encoder and `Player`, down to the register).
 

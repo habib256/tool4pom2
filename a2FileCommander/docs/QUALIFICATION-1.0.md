@@ -259,11 +259,11 @@ présents pour exécuter leurs tests optionnels.
 
 ## Publication du 28 octobre 2026
 
-La [release 1.0](https://github.com/habib256/a2filecmd/releases/tag/v1.0)
+La [release 1.0](https://github.com/habib256/tool4pom2/releases/tag/a2filecmd-1.0)
 est publiée comme version stable et dernière release. Le tag annoté `v1.0`
 pointe sur le commit `70d60f4449857016d14150433fe7f2e652250b23`.
 
-Le [workflow de publication](https://github.com/habib256/a2filecmd/actions/runs/40639049572)
+Le workflow de publication (exécution historique 40639049572)
 est terminé avec succès : contrôle du tag, tests hôtes sous Linux,
 construction des quatre images, gardes mémoire, relecture des images,
 calcul des empreintes et publication. Le job POM2 GitHub est ignoré car la

@@ -9,7 +9,7 @@ from prodos_read import Image
 ROOT = Path(__file__).resolve().parents[1]
 MAKEFILE = (ROOT / 'Makefile').read_text()
 VERSION = re.search(r'^A2FC_VERSION\s*=\s*(\S+)', MAKEFILE, re.M)[1]
-from distribution import RUNTIMES, inventories, image_name, floppy_inventory
+from distribution import legacy_plugins, RUNTIMES, inventories, image_name, floppy_inventory
 
 
 def entries(image, block):
@@ -46,8 +46,8 @@ def check_cpu(cpu):
     native = re.search(r'^PLUGINS = (.+)$', MAKEFILE, re.M)[1].split()
     expected = {name + '.PLG': (build / ('A2FILE.CODE.BIN.' + name)).read_bytes()
                 for name in native}
-    expected.update({p.stem.upper() + '.PLG': (build / (p.stem + '.PLG')).read_bytes()
-                     for p in (ROOT / 'src/plugins').glob('*.c')})
+    expected.update({name.upper() + '.PLG': (build / (name + '.PLG')).read_bytes()
+                     for name in legacy_plugins()})
     essential, complete = inventories()
     for role in (('800K', 'XL') if cpu == '6502' else ('XL-65C02-enhanced',)):
         path = ROOT / 'dist' / image_name(role)

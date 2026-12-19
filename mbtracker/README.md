@@ -3,7 +3,7 @@
 Un tracker natif pour la **Mockingboard**, sur Apple //e enhanced ou //c
 128 Ko (ProDOS 8, 80 colonnes). Il écrit et joue directement des fichiers
 **AYS v1**, le format compact que les jeux de pom2games embarquent
-([AYSONG_FORMAT.md](https://github.com/habib256/pom2games/blob/1f61b49e52881bcd6ae5341ff7495d84c2a922e4/dev/lib/apple2/AYSONG_FORMAT.md)) : ce qu'on entend
+([AYSONG_FORMAT.md](https://github.com/habib256/pom2games/blob/77cb1c7481ef7434f0c6ec556c4ade4ba63ad7c3/dev/lib/apple2/AYSONG_FORMAT.md)) : ce qu'on entend
 dans l'éditeur est ce que `aysong.asm` jouera dans le jeu, au registre près.
 Il remplace MCS (éditeur façon *Music Construction Set* au haut-parleur).
 
@@ -104,7 +104,7 @@ note suivante).
 `^S` demande un nom (`.AYS` ajouté s'il manque) et écrit un fichier BIN sur
 le volume de démarrage ; `^L` liste les `.AYS` du volume (`/` : taper un
 nom). La disquette porte `DEMO.AYS`, la démo de
-[`dev/tools/audio/aysong.py`](https://github.com/habib256/pom2games/blob/1f61b49e52881bcd6ae5341ff7495d84c2a922e4/dev/tools/audio/aysong.py) (`--demo`),
+[`dev/tools/audio/aysong.py`](https://github.com/habib256/pom2games/blob/77cb1c7481ef7434f0c6ec556c4ade4ba63ad7c3/dev/tools/audio/aysong.py) (`--demo`),
 générée au build. Les fichiers se relisent avec `aysong.py` (`decode`,
 `--json`, `--frames`) et s'embarquent dans un jeu avec `--asm` ou tels
 quels (`ays_init` A/Y = adresse).

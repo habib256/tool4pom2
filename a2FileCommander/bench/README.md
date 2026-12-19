@@ -299,18 +299,13 @@ que le travail `bench` de la CI joue bien tous les groupes de la table.
 `bench/plugins.py` garde la liste des surcouches a table de services : c'est
 le pas `plugins` du lanceur.
 
-## En integration continue
+## Tests de Viewer et DiskTools
 
-L'emulateur n'est pas sur les executeurs de GitHub, et il ne serait pas
-raisonnable de l'y construire a chaque commit. Le travail `bench` du
-[workflow](../.github/workflows/ci.yml) ne se declenche donc que si la
-variable de depot **`POM2_RUNNER`** contient l'etiquette d'un executeur
-auto-heberge qui a POM2 ; sinon il est saute, et la publication n'exige que
-la construction et les tests hors emulateur. C'est la limite honnete du
-dispositif : la compilation, les budgets memoire et la fabrication des images
-sont verifies partout, la session complete la ou l'Apple II existe. Le
-travail appelle `bench/all.py --group ...` : les etapes portent les groupes
-de la table, pas une copie des commandes.
+Depuis la racine de tool4pom2, lancez `make test` pour tester les deux
+architectures. Les [prérequis du banc POM2](../../README.md#compilation-et-tests)
+et les commandes de compilation sont décrits dans le guide principal.
+Le [workflow historique de la version 1.0](https://github.com/habib256/tool4pom2/blob/a2filecmd-1.0/.github/workflows/ci.yml)
+reste consultable avec le code de cette version.
 
 ## Les surcouches à table de services : `bench/plugins.py`
 

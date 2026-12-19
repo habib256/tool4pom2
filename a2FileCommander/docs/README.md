@@ -6,7 +6,7 @@ dans `history/`.
 
 | Document | Contenu | Langue |
 | --- | --- | --- |
-| [MANUAL.md](MANUAL.md) | Le guide : de DOS3.3 à ProDOS ; [édition PDF](A2FILECMD-MANUAL-EN.pdf) ([régénération](MANUAL-PDF.md)) | EN |
+| [MANUAL.md](MANUAL.md) | Le guide : de DOS3.3 à ProDOS ; [édition PDF](https://github.com/habib256/tool4pom2/releases/download/a2filecmd-1.0/A2FILECMD-MANUAL-EN-1.0.pdf) ([régénération](MANUAL-PDF.md)) | EN |
 | [HARDWARE-CHECKLIST.md](HARDWARE-CHECKLIST.md) | Fiche de séance sur machine réelle : images d’essai, touches, écrans attendus | FR |
 | [CREDITS.md](CREDITS.md) | Attributions complètes, notices de provenance et références | EN |
 | [MINI-DOS33.md](MINI-DOS33.md) | A2FC Mini : l’édition Apple II+ 48 Ko DOS 3.3, ses touches, ses garanties d’écriture et ses mesures | EN |

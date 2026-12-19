@@ -19,7 +19,7 @@ Qualification automatisée achevée après un passage complet et des reprises ci
 
 ## Validation des lecteurs
 
-La [CI du code natif final, commit 24dc327](https://github.com/habib256/a2filecmd/actions/runs/38368937710)
+La CI du code natif final, commit 24dc327 (exécution historique 38368937710)
 est verte : cible `make test` complète, constructions 6502 et 65C02,
 gardes mémoire et contrôles des quatre images. Les corpus externes absents
 sur GitHub sont explicitement distingués des tests synthétiques, erreurs
