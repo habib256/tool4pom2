@@ -7,9 +7,11 @@ Viewer DiskTools:
 
 .PHONY: test
 test: all
+	python3 a2FileCommander/tools/test_fs_keys.py
 	$(MAKE) -C a2FileCommander pom2host
 	cd a2FileCommander && PYTHONPATH=tools python3 bench/editions.py
 	cd a2FileCommander && PYTHONPATH=tools python3 bench/edition_cases.py
+	cd a2FileCommander && PYTHONPATH=tools python3 bench/edition_images.py
 	cd a2FileCommander && python3 bench/test_disktools.py
 
 .PHONY: test-merlin

@@ -20,8 +20,11 @@ def exercise(profile, cpu):
             assert profile in s.rows()[20]
             if profile == 'DiskTools':
                 s.key(b'!')
-                s.wait(lambda: s.has('BLKEDIT'), 'disk menu')
-                assert s.has("BLKVIEW") and s.has("Disks, rescue")
+                # POM2 can sample the first line before the rest is drawn.
+                def menu_ready():
+                    screen = '\n'.join(s.rows())
+                    return all(label in screen for label in ('BLKEDIT', 'BLKVIEW', 'Disks, rescue'))
+                s.wait(menu_ready, 'disk menu')
                 return
             s.select('A2FILE.SYSTEM')
             s.key(RET)
@@ -35,8 +38,8 @@ def exercise(profile, cpu):
             p.stable()
             s.select('HELLO', 40)
             s.key(RET)
+            s.wait(lambda: s.has('A2 FILE CMD RUNS APPLESOFT.'), 'BASIC listing')
             p.stable()
-            assert s.has('A2 FILE CMD RUNS APPLESOFT.')
             s.key(ESC)
             p.stable()
             s.key(ESC)

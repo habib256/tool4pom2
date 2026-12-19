@@ -18,7 +18,12 @@ static unsigned int called, refused;
 static unsigned char seen;char input[17],note[80];
 void message(const char* s){assert(s==msg_roimg);++refused;}
 void overlay_run(const char* name,unsigned char arg){
- assert(!strcmp(name,"DOSVIEW")||!strcmp(name,"IDENT"));++called;seen=arg;note[0]=1;
+#ifdef A2FC_DISKTOOLS
+ assert(!strcmp(name,"DOSVIEW"));
+#else
+ assert(!strcmp(name,"DOSVIEW")||!strcmp(name,"IDENT"));
+#endif
+ ++called;seen=arg;note[0]=1;
  /* A big overlay may reread either panel before returning. */
  memset(panels,0,sizeof panels);
 }
@@ -34,7 +39,11 @@ int main(void){
   handled=fs_key(k);
   if(handled!=(allowed||blocked)){fprintf(stderr,"fs=%u panel=%u key=%u got=%u expected=%u\n",fs,active,k,handled,allowed||blocked);return 2;}
   assert(called==allowed);assert(refused==(!allowed&&blocked));
+#ifdef A2FC_DISKTOOLS
+  if(called)assert(seen==((k=='i'||k=='I')?'H':(unsigned char)(k&0xDF)));
+#else
   if(called)assert(seen==((k=='i'||k=='I')?13:(unsigned char)(k&0xDF)));
+#endif
  }
  return 0;
 }
@@ -86,16 +95,16 @@ class Commands(unittest.TestCase):
                 config.write_text((path.parent/'cfg'/(target+'.cfg')).read_text().replace(
                     '\n    RODATA:', '\n    LC: load = MAIN, type = ro;\n    RODATA:',1))
                 exe=tmp/target
-                subprocess.run(['cl65','-t',target,'--cpu',cpu,'-O','-C',str(config),
-                                '-I',str(ROOT),'-o',str(exe),str(source),str(ROOT/'src/fs_keys.s')],
-                               check=True,capture_output=True)
-                result=subprocess.run(['sim65',str(exe)],capture_output=True)
-                self.assertEqual(result.returncode,0,result.stderr.decode())
-                source.write_text(DISPATCH)
-                subprocess.run(['cl65','-t',target,'--cpu',cpu,'-O','-C',str(config),'-I',str(ROOT),'-o',str(exe),str(source),str(ROOT/'src/fs_keys.s')],check=True,capture_output=True)
-                result=subprocess.run(['sim65',str(exe)],capture_output=True)
-                self.assertEqual(result.returncode,0,result.stderr.decode())
-                source.write_text(HARNESS)
+                assembly=tmp/'fs_keys.s'
+                assembly.write_bytes((ROOT/'src/fs_keys.s').read_bytes())
+                for program, flags in ((HARNESS, []), (DISPATCH, []),
+                                       (HARNESS, ['-DA2FC_DISKTOOLS', '--asm-define', 'A2FC_DISKTOOLS'])):
+                    source.write_text(program)
+                    subprocess.run(['cl65','-t',target,'--cpu',cpu,'-O','-C',str(config),
+                                    *flags,'-I',str(ROOT),'-o',str(exe),str(source),str(assembly)],
+                                   check=True,capture_output=True)
+                    result=subprocess.run(['sim65',str(exe)],capture_output=True)
+                    self.assertEqual(result.returncode,0,result.stderr.decode())
 
 
 if __name__=='__main__':

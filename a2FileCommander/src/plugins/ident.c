@@ -203,7 +203,7 @@ static const char* identify(void)
     if (magic("\x0A\x47\x4C") && b[18] == 2) return "Binary II archive";
     if (magic("2IMG")) return "2IMG disk image";
     if (suffix(e->name,".NIB") && sz.l == 232960L) return "Disk II nibble image";
-    if (!id_dos && (suffix(e->name,".PO") || suffix(e->name,".HDV")) && sz.l != 143360L) {
+    if (!id_dos && (!t || t==6 || t==0xE0) && (suffix(e->name,".PO") || suffix(e->name,".HDV")) && sz.l != 143360L) {
         if (sz.l >= 1536 && prodos_at(1024)) return "ProDOS block image";
         return "Unknown block image";
     }

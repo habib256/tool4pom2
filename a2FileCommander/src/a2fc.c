@@ -276,8 +276,8 @@ static unsigned char dos_unit;
  * DI_DSK DOS 3.3 order, DI_2MG a 2IMG header, DI_DC a DiskCopy 4.2
  * header (84 bytes, then the blocks in ProDOS order). */
 enum { DI_NONE, DI_PO, DI_DSK, DI_2MG, DI_DC };
-static const char img_ext[] = ".PO\0.DO\0.DSK\0.2MG\0.DC\0.DC42\0.IMAGE\0.IMG\0";
-static const unsigned char img_kinds[] = { DI_PO, DI_DSK, DI_DSK, DI_2MG, DI_DC, DI_DC, DI_DC, DI_DC };
+static const char img_ext[] = ".PO\0.DO\0.DSK\0.2MG\0.DC\0.DC42\0.IMAGE\0.IMG\0.HDV\0";
+static const unsigned char img_kinds[] = { DI_PO, DI_DSK, DI_DSK, DI_2MG, DI_DC, DI_DC, DI_DC, DI_DC, DI_PO };
 
 /* Recognises a disk image by its suffix: its DI_ kind, or DI_NONE. */
 static unsigned char img_suffix(const char* name)
@@ -5506,7 +5506,12 @@ static void open_selected(void)
         return;
     }
     if (is_dir(e)) { if (overlay("NAV")) enter_dir(pan, e); show_active(); return; }
-    if (open_image(pan, e)) return;
+    /* A block-aligned TXT, SYS or document may have a disk suffix.
+     * Only untyped, BIN and archive files are disk candidates. */
+#if defined(A2FC_VIEWER) || defined(A2FC_DISKTOOLS)
+    if (!e->type || e->type == 6 || e->type == 0xE0)
+#endif
+        if (open_image(pan, e)) return;
     if (!build_full(full, pan, e)) { too_long(); return; }
 #ifdef A2FC_VIEWER
     open_viewer('I');  /* IDENT's inspection path also lists BASIC and disassembles SYS. */

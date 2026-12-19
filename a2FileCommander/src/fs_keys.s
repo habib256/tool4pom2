@@ -43,6 +43,16 @@ handled:lda #1
         ldx #0
         rts
 _identify_viewer:
+.ifdef A2FC_DISKTOOLS
+        ; DiskTools only calls here for DOS files. DOSVIEW handles
+        ; Return, T and H directly, without probing for IDENT or retrying.
+        pha
+        lda #<dosview
+        ldx #>dosview
+        jsr pushax
+        pla
+        jmp _overlay_run
+.else
         pha
         pha                     ; preserve the key across a missing IDENT
         ldx #0
@@ -100,6 +110,8 @@ done:   rts
 ident:  .asciiz "IDENT"
         .segment "LC"
 oldopen:.asciiz "OPEN"
+.endif
+        .segment "LC"
 guard:  ldx #11
 block:  cmp blocked,x
         beq refuse

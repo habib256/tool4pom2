@@ -22,7 +22,7 @@ Le panneau droit ouvre `DEMO`. Appuyez sur **Tab**, choisissez un dossier avec l
 
 **!** indique le format et la taille. **T** force la lecture texte ou le listing, **H** affiche les octets. **Échap** revient en arrière, **/** liste les volumes et **?** affiche l’aide. Pour les fichiers ProDOS SYS, Applesoft et AppleWorks, le type passe avant une extension trompeuse. Les fichiers INT restent examinés pour distinguer les sources assembleur du BASIC entier. Un texte nommé `.PT3` doit avoir une signature musicale pour ouvrir le lecteur PT3. Viewer reconnaît aussi les exports Music Construction Set enregistrés en TXT avec le suffixe `.MCS`, la longueur de 2 304 octets et des notes valides dans l’échantillon.
 
-Les formats sans signature fiable restent parfois ambigus. Les binaires inconnus s’ouvrent en hexadécimal. Les images disque ProDOS se parcourent comme des dossiers avec les limites du navigateur A2FC. Pour extraire une archive, utilisez DiskTools.
+Les formats sans signature fiable restent parfois ambigus. Les binaires inconnus s’ouvrent en hexadécimal. Les images disque ProDOS, y compris les fichiers `.HDV`, se parcourent comme des dossiers. Un fichier texte de 512 octets nommé `NOTE.PO` reste un texte. Pour extraire une archive, utilisez DiskTools.
 
 Viewer retire les commandes de gestion de fichiers et désactive la sauvegarde automatique de configuration. Certains lecteurs utilisent la mémoire auxiliaire. Sauvegardez le contenu de `/RAM` avant d’accepter sa réinitialisation.
 
@@ -46,11 +46,12 @@ make test            # lecteurs, fichiers et formatage sur volumes jetables
 make test-merlin     # détection et lecture Merlin sur hôte, 6502 et 65C02
 ```
 
-Le banc POM2 utilise macOS, les ports locaux 6739, 6741 et 6835 et `$POM2_ROOT/build/libpom2_core.a` déjà compilée. Par défaut, `POM2_ROOT` vaut `~/src/pom2`.
+Le banc POM2 utilise macOS, les ports locaux 6739, 6741, 6743 et 6835 et `$POM2_ROOT/build/libpom2_core.a` déjà compilée. Par défaut, `POM2_ROOT` vaut `~/src/pom2`.
 Les tests tournent sur les deux architectures. Ils utilisent uniquement des copies temporaires des images de démarrage et des volumes de travail créés pour chaque session.
 
 - Viewer ouvre les fichiers SYS, BASIC et HGR, identifie des formats à extension trompeuse et contrôle la lecture MCS. Les volumes sont comparés octet par octet après la session.
 - DiskTools copie avec remplacement, déplace, annule une suppression puis en confirme une autre. Le banc relit les dossiers et les fichiers après l’arrêt de POM2 et vérifie la structure ProDOS.
+- Dans les deux éditions, le banc ouvre une image DOS 3.3, vérifie Entrée, H et T sur son fichier texte, puis ouvre un volume ProDOS `.HDV`. Il compare les deux disques de la session à leurs copies initiales.
 - Le banc FORMAT contrôle la protection du disque de démarrage, les confirmations, le changement de disquette, la protection en écriture et le formatage de la RAM, d’une disquette et d’un disque de 65 535 blocs. Il relit les répertoires et les cartes des blocs libres. Il ne simule pas de coupure électrique.
 
 La cible `make test-merlin` nécessite `cl65` et `sim65`. Au premier lancement, elle récupère [Merlin-8 DOS 3.3 chez Asimov](https://www.apple.asimov.net/images/programming/assembler/merlin/MERLIN-8_DOS33.dsk) dans `~/.cache/a2fc/asimov_corpus/raw/images/programming/assembler/merlin/`. Elle vérifie la taille et la somme SHA-256 à chaque lancement et refuse de remplacer une copie différente. Les exécutions suivantes fonctionnent hors ligne.
