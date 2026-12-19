@@ -1,0 +1,12 @@
+build/
+dist/
+*.o
+*.map
+*.lbl
+__pycache__/
+pom2.log
+build-6502/
+build-mini/
+
+# Finder metadata
+.DS_Store

@@ -1,0 +1,15 @@
+A2FC Viewer - Apple II
+
+Press RETURN on a file to choose a reader automatically.
+Use ! for its format and size, T for text or H for hexadecimal.
+ESC returns to the panels. Press / to browse other volumes.
+
+Try these examples in DEMO
+  PROGRAMS/HELLO          Applesoft source listing
+  DOCUMENTS/LETTER        AppleWorks document
+  PICTURES/ALBUM/TIGER    HGR picture (arrows to browse the album)
+  DOCUMENTS/BUDGET.VC     VisiCalc worksheet
+  MUSIC                   Music files for different Apple II sound devices
+
+Use DiskTools to extract archives or modify files. Back up /RAM before
+using a reader that needs auxiliary memory.
