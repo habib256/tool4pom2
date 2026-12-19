@@ -9,6 +9,8 @@
 
 ## A2FileCommander
 
+La [version originale A2 File Cmd 1.0](https://github.com/habib256/tool4pom2/releases/tag/a2filecmd-1.0) reste disponible avec ses quatre images disque, le manuel PDF et les sommes SHA-256. Son [code source](https://github.com/habib256/tool4pom2/tree/a2filecmd-1.0) correspond au tag de publication original.
+
 Deux éditions natives d’**A2FileCommander** pour Apple II et [POM2](https://github.com/habib256/pom2). Chaque image ProDOS démarre directement sur deux panneaux. Il faut 128 Ko de RAM et 80 colonnes.
 
 | Édition | 6502 · clavier | 65C02 · clavier et souris |
@@ -78,4 +80,4 @@ Les [huit exemples PT3 et le corpus facultatif](a2FileCommander/docs/SAMPLE-MEDI
 
 ## Origine
 
-Adaptation d’[A2 File Cmd 1.0, révision 2614cdf](https://github.com/habib256/a2filecmd/tree/2614cdf5197157cec63c9d33c8b5bccf7c9e0311) d’Arnaud Verhille. [Licence GPL v3](LICENSE) et [crédits des composants et exemples](a2FileCommander/docs/CREDITS.md).
+Adaptation d’[A2 File Cmd 1.0, révision 2614cdf](https://github.com/habib256/tool4pom2/releases/tag/a2filecmd-1.0) d’Arnaud Verhille. [Licence GPL v3](LICENSE) et [crédits des composants et exemples](a2FileCommander/docs/CREDITS.md).

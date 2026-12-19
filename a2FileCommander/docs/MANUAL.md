@@ -1289,7 +1289,7 @@ reuses; `data/CP2/README.TXT` describes that corpus.
 - **Media:** [Sample media](SAMPLE-MEDIA.md) documents test material and sources.
 - **Builds and extensions:** the repository README, `sdk/README.md` and
   `bench/README.md` describe development and test workflows.
-- **Bugs and source:** [A2 File Cmd on GitHub](https://github.com/habib256/a2filecmd).
+- **Bugs and source:** [A2 File Cmd on GitHub](https://github.com/habib256/tool4pom2).
 
 This is the guide for **1.0**. It describes supported behavior and
 limits; it is not a claim that physical hardware qualification has finished.

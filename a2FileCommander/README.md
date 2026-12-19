@@ -7,11 +7,9 @@
 Select on one side. Copy to the other.\
 From the essentials of DOS3.3 to a complete ProDOS workspace.
 
-[![Latest release](https://img.shields.io/github/v/release/habib256/a2filecmd?color=0075b6)](https://github.com/habib256/a2filecmd/releases/latest)
-[![Build](https://github.com/habib256/a2filecmd/actions/workflows/ci.yml/badge.svg)](https://github.com/habib256/a2filecmd/actions/workflows/ci.yml)
 [![License: GPL v3](https://img.shields.io/badge/license-GPL_v3-blue.svg)](LICENSE)
 
-**[Try in your browser](https://habib256.github.io/pom2/wasm/?preset=iie&url=https://raw.githubusercontent.com/habib256/a2filecmd/main/web/A2FILECMD-PRODOS-800K-1.0.po) · [Download](https://github.com/habib256/a2filecmd/releases/latest) · [Read the guide](docs/MANUAL.md) · [PDF guide](docs/A2FILECMD-MANUAL-EN.pdf)**
+**[Try in your browser](https://habib256.github.io/pom2/wasm/?preset=iie&url=https://raw.githubusercontent.com/habib256/tool4pom2/54ed3cec78a77d92095e09af64b9fe746a8e5f05/a2FileCommander/web/A2FILECMD-PRODOS-800K-1.0.po) · [Download](https://github.com/habib256/tool4pom2/releases/latest) · [Read the guide](docs/MANUAL.md) · [PDF guide](docs/A2FILECMD-MANUAL-EN.pdf)**
 
 The browser demo boots the published 1.0 **800K edition** automatically in
 POM2 WebAssembly on an emulated Apple IIe. Nothing to install.
@@ -49,17 +47,17 @@ The [guide](docs/MANUAL.md) lists the supported formats and each tool's limits.
 
 ## Choose your disk
 
-**[1.0 is the published release](https://github.com/habib256/a2filecmd/releases/tag/v1.0).**
+**[1.0 is the published release](https://github.com/habib256/tool4pom2/releases/tag/a2filecmd-1.0).**
 Its [qualification report](docs/QUALIFICATION-1.0.md) records 172 native steps,
 2,437 host tests and the remaining physical-hardware checks.
 No build is needed to use the release downloads.
 
 | Your setup | Download from 1.0 |
 |---|---|
-| **ProDOS · hard disk or emulator, any IIe** | [XL — complete with demonstrations](https://github.com/habib256/a2filecmd/releases/download/v1.0/A2FILECMD-PRODOS-XL-1.0.2mg) |
-| **ProDOS · enhanced IIe, //c or IIgs** | [XL enhanced — MouseText, optional mouse](https://github.com/habib256/a2filecmd/releases/download/v1.0/A2FILECMD-PRODOS-XL-65C02-enhanced-1.0.2mg) |
-| **ProDOS · practical tools on a floppy** | [800K — selected tools](https://github.com/habib256/a2filecmd/releases/download/v1.0/A2FILECMD-PRODOS-800K-1.0.po) |
-| **Apple II+ · 48 KB · two Disk II drives** | [DOS3.3 — standalone 40-column edition](https://github.com/habib256/a2filecmd/releases/download/v1.0/A2FILECMD-DOS3.3-1.0.dsk) |
+| **ProDOS · hard disk or emulator, any IIe** | [XL — complete with demonstrations](https://github.com/habib256/tool4pom2/releases/download/a2filecmd-1.0/A2FILECMD-PRODOS-XL-1.0.2mg) |
+| **ProDOS · enhanced IIe, //c or IIgs** | [XL enhanced — MouseText, optional mouse](https://github.com/habib256/tool4pom2/releases/download/a2filecmd-1.0/A2FILECMD-PRODOS-XL-65C02-enhanced-1.0.2mg) |
+| **ProDOS · practical tools on a floppy** | [800K — selected tools](https://github.com/habib256/tool4pom2/releases/download/a2filecmd-1.0/A2FILECMD-PRODOS-800K-1.0.po) |
+| **Apple II+ · 48 KB · two Disk II drives** | [DOS3.3 — standalone 40-column edition](https://github.com/habib256/tool4pom2/releases/download/a2filecmd-1.0/A2FILECMD-DOS3.3-1.0.dsk) |
 
 - Every ProDOS edition needs **128 KB and 80 columns**.
 - **Enhanced or not** is the only choice: the enhanced XL is for an enhanced
@@ -138,7 +136,7 @@ explain the protections and remaining limits.
 - **Explore DOS3.3:** [developer guide and measurements](docs/MINI-DOS33.md).
 - **Add a ProDOS tool:** [plugin SDK](sdk/README.md), with an example and build script.
 - **Test it:** [emulator benches](bench/README.md) and [real-hardware checklist](docs/HARDWARE-CHECKLIST.md).
-- **Report a problem:** [open an issue](https://github.com/habib256/a2filecmd/issues)
+- **Report a problem:** [open an issue](https://github.com/habib256/tool4pom2/issues)
   with version, machine/emulator, disk format, exact message and reproduction steps.
 
 With the cc65 toolchain installed:

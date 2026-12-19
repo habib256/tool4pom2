@@ -222,7 +222,7 @@ and `LICENSE` with the program so the attribution remains visible.
 
 For readers who want to compare the implementation with its references:
 
-- [A2FileCmd source and issue tracker](https://github.com/habib256/a2filecmd)
+- [A2FileCmd source and issue tracker](https://github.com/habib256/tool4pom2)
 - [cc65 documentation](https://cc65.github.io/doc/)
 - [cc65 Apple II library sources](https://github.com/cc65/cc65/tree/V2.19/libsrc/apple2)
 - [a2tools source and releases](https://github.com/colinleroy/a2tools)
