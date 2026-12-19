@@ -7,7 +7,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
-from pom2 import Pom2, Session, ROOT, DISK
+from pom2 import Pom2, Session, ROOT, DISK, labels
 from xplug import RET, ESC, ok_all, menu_run
 sys.path.insert(0, str(ROOT / 'tools'))
 from prodos_read import Image
@@ -41,16 +41,24 @@ def check_empty(s, path, name, total):
              for b in range(len(bitmap) * 8)))
 
 
-def main():
+def main(cpu=None):
     with tempfile.TemporaryDirectory(prefix='a2fc-format-') as tmp:
         tmp = Path(tmp)
-        boot = tmp / 'BOOT.po'; shutil.copyfile(DISK, boot)
+        if cpu:
+            name = 'DiskTools-' + cpu
+            boot = tmp / 'boot.hdv'
+            boot.write_bytes((ROOT / 'dist' / ('A2FC-' + name + '.2mg')).read_bytes()[64:])
+        else:
+            boot = tmp / 'BOOT.po'
+            shutil.copyfile(DISK, boot)
         boot_before = boot.read_bytes()
         target = make_disk(tmp, 'OLDVOL', 280)
         before = target.read_bytes()
         hd = make_disk(tmp, 'WORKHD', 65535)
-        with Pom2(hd, floppy=boot, floppy2=target, port=6835 + int(os.environ.get('A2FC_PORT_OFFSET', '0'))) as p:
-            s = Session(p); s.boot()
+        drives = dict(hdv=boot, hd2=hd) if cpu else dict(hdv=hd, floppy=boot)
+        with Pom2(**drives, floppy2=target, port=6835 + int(os.environ.get('A2FC_PORT_OFFSET', '0'))) as p:
+            s = Session(p, labels(ROOT / 'build' / name / 'a2fc.lbl')) if cpu else Session(p)
+            s.boot()
             # A marker in resident state would be zeroed by a relaunch.
             p.poke(s.sym['_a2fc_ops'], b'\x2a\x00')
             original = s.rows()[0]
@@ -60,7 +68,7 @@ def main():
             p.poke(floor, b'\xa5' * 8)
 
             def open_format(menu=False):
-                if menu: menu_run(s, p, 'FORMAT')
+                if menu and not cpu: menu_run(s, p, 'FORMAT')
                 else: s.key(b'F')
                 s.wait(lambda: s.has('ERASES EVERYTHING'), 'liste des lecteurs', 40)
                 p.stable()
@@ -80,7 +88,7 @@ def main():
 
             open_format()
             row = next(r for r in s.rows() if 'IN USE' in r)
-            s.ok('le disque du programme est marque IN USE', 'Slot 6, drive 1' in row, row.strip())
+            s.ok('le disque du programme est marque IN USE', ('Slot 5, drive 1' if cpu else 'Slot 6, drive 1') in row, row.strip())
             choose('IN USE')
             s.wait(lambda: s.has('cannot be formatted'), 'protection du programme')
             s.ok('le disque du programme ne peut pas etre formate', s.has('cannot be formatted'))
@@ -195,7 +203,9 @@ def main():
                  s.rows()[0].startswith('/NEWHARD ') and not s.has('OLD ') and not s.rows()[3][:38].strip())
 
             s.ok('le bas des 192 octets de pile reste intact', p.peek(floor, 8) == b'\xa5' * 8)
-        s.ok('la disquette du programme est restee intacte', boot.read_bytes() == boot_before)
+        if cpu:
+            check_empty(s, hd, 'NEWHARD', 65535)
+        s.ok('le disque du programme est reste intact', boot.read_bytes() == boot_before)
     return ok_all(s, 'FORMAT')
 
 

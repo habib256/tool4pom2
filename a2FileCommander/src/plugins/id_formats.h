@@ -119,6 +119,11 @@ static const char* extra(void){
   return known("S-C Assembler source","SCASM");
  }
 not_sc:
+#ifdef A2FC_VIEWER
+ /* INT can hold LISA and S-C (above) or Merlin (IDV1 second pass).
+  * Do not let a filename alone turn a listing into a picture. */
+ if(!id_dos && e->type==0xFA)return NULL;
+#endif
  if(e->type==6 && e->aux==0x4000 && e->name[2]=='.'){
   if((e->name[0]=='P'&&e->name[1]=='H')||(e->name[0]=='B'&&e->name[1]=='N'))
    return known("Newsroom photo","NEWSROOM");
@@ -127,7 +132,10 @@ not_sc:
  if(e->type==6 && e->aux==0x98A5 && !strncmp(e->name,"PG.",3))return known("Newsroom page layout","NEWSPAGE");
  if(n>=128 && e->type==6 && !sample_byte(122) && !sample_byte(123) && sample_byte(124)==0x41 && sample_byte(125)==0x74 && sample_byte(126)<4)
   return known("MCS editor score?","MCS");
- if(e->type==6 && sz.l==2304 && n>=4){
+ /* MCS exports also circulate as ProDOS TXT (including DEMO.MCS).
+  * Require the suffix, full length and note validation for those. */
+ if(sz.l==2304 && n>=4 && (e->type==6 ||
+    (!id_dos && e->type==4 && suffix(e->name,".MCS")))){
   count=0;for(k=0;k+1<n;k+=2){
    if(!(b[k]>>1)&&!b[k+1])break;
    if(b[k]>=128 || !(b[k+1]&63)){count=0;break;}++count;

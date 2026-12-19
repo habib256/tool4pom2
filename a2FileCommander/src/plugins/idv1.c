@@ -73,13 +73,18 @@ unsigned char __fastcall__ md_entrypoint(const struct A2fcApi* a){
   what=dos_named(m+10);m[42]=1;next="IDENT.PLG";
   /* Return runs a ProDOS BAS or INT (RUN asks first) that no source
    * format has claimed: IDFORMATS found no S-C or LISA, nor this Merlin. */
+#ifndef A2FC_VIEWER
   if(!what && a->arg=='O' && !id_dos && (actual.type==0xFC || actual.type==0xFA))what=reader="RUN";
+#endif
  }else {
   if(m[42])goto failed;
   /* Return on a ProDOS SYS runs it (RUN asks first); I still reads it.
    * BAS and INT wait for the source formats: see the second visit. */
+#ifndef A2FC_VIEWER
   if(a->arg=='O' && !id_dos && actual.type==0xFF)what=reader="RUN";
-  else what=extra_v1();
+  else
+#endif
+  what=extra_v1();
   m[42]=3;next="IDFORMATS.PLG";
  }
  if(what){m[40]=m[41]=0;id_finish(a,e,what,reader,id_dos);return 0;}

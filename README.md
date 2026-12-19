@@ -20,7 +20,9 @@ Le panneau droit ouvre `DEMO`. Appuyez sur **Tab**, choisissez un dossier avec l
 | `DOCUMENTS/LETTER` | Document AppleWorks |
 | `A2FILE.SYSTEM` à la racine | Désassemblage du programme |
 
-**!** indique le format et la taille. **T** force la lecture texte ou le listing, **H** affiche les octets. **Échap** revient en arrière, **/** liste les volumes et **?** affiche l’aide. La détection reste heuristique. Les binaires inconnus s’ouvrent en hexadécimal. Les images disque ProDOS se parcourent comme des dossiers avec les limites du navigateur A2FC. Pour extraire une archive, utilisez DiskTools.
+**!** indique le format et la taille. **T** force la lecture texte ou le listing, **H** affiche les octets. **Échap** revient en arrière, **/** liste les volumes et **?** affiche l’aide. Pour les fichiers ProDOS SYS, Applesoft et AppleWorks, le type passe avant une extension trompeuse. Les fichiers INT restent examinés pour distinguer les sources assembleur du BASIC entier. Un texte nommé `.PT3` doit avoir une signature musicale pour ouvrir le lecteur PT3. Viewer reconnaît aussi les exports Music Construction Set enregistrés en TXT avec le suffixe `.MCS`, la longueur de 2 304 octets et des notes valides dans l’échantillon.
+
+Les formats sans signature fiable restent parfois ambigus. Les binaires inconnus s’ouvrent en hexadécimal. Les images disque ProDOS se parcourent comme des dossiers avec les limites du navigateur A2FC. Pour extraire une archive, utilisez DiskTools.
 
 Viewer retire les commandes de gestion de fichiers et désactive la sauvegarde automatique de configuration. Certains lecteurs utilisent la mémoire auxiliaire. Sauvegardez le contenu de `/RAM` avant d’accepter sa réinitialisation.
 
@@ -40,10 +42,17 @@ Il faut Make, Python 3, cc65 2.19 dans le PATH pour le 65C02 et [cc65 e11fb5c](h
 make                 # quatre images dans a2FileCommander/dist/
 make Viewer          # uniquement les deux Viewer
 make DiskTools       # uniquement les deux DiskTools
-make test            # contrôles ProDOS et démarrage sur copies temporaires
+make test            # lecteurs, fichiers et formatage sur volumes jetables
 ```
 
-Le banc POM2 utilise macOS, le port local 6739 et `$POM2_ROOT/build/libpom2_core.a` déjà compilée. Par défaut, `POM2_ROOT` vaut `~/src/pom2`. Il vérifie l’ouverture de SYS, BASIC et HGR, l’intégrité du disque Viewer après lecture et le menu DiskTools. Les opérations destructrices ne font pas partie de ce test.
+Le banc POM2 utilise macOS, les ports locaux 6739, 6741 et 6835 et `$POM2_ROOT/build/libpom2_core.a` déjà compilée. Par défaut, `POM2_ROOT` vaut `~/src/pom2`.
+Les tests tournent sur les deux architectures. Ils utilisent uniquement des copies temporaires des images de démarrage et des volumes de travail créés pour chaque session.
+
+- Viewer ouvre les fichiers SYS, BASIC et HGR, identifie des formats à extension trompeuse et contrôle la lecture MCS. Les volumes sont comparés octet par octet après la session.
+- DiskTools copie avec remplacement, déplace, annule une suppression puis en confirme une autre. Le banc relit les dossiers et les fichiers après l’arrêt de POM2 et vérifie la structure ProDOS.
+- Le banc FORMAT contrôle la protection du disque de démarrage, les confirmations, le changement de disquette, la protection en écriture et le formatage de la RAM, d’une disquette et d’un disque de 65 535 blocs. Il relit les répertoires et les cartes des blocs libres. Il ne simule pas de coupure électrique.
+
+Pour tester les détecteurs indépendamment de POM2, lancez `python3 a2FileCommander/tools/test_merlin_ident.py`. Deux tests nécessitent une image locale de Merlin, les essais synthétiques restent disponibles sans cette image.
 
 ## Origine
 

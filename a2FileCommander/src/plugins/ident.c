@@ -171,6 +171,9 @@ static const char* identify(void)
 {
     unsigned char t = e->type, i;
     if (!n) return "Empty file";
+#ifdef A2FC_VIEWER
+    if(!id_dos && t==0xFA)return "Integer BASIC";
+#endif
     if(!id_dos && t==0x16){
      if(e->aux==1 && n>=22 && !memcmp(b+16,"A2CD00",6))return "PFS:File?";
      if(e->aux==2 && n>=10 && sz.l==1024UL+word(b+8))return "PFS:Write?";
@@ -185,7 +188,7 @@ static const char* identify(void)
         return "Print Shop clip art";
     if ((t==6 || t==8) && e->aux==0x400 && sz.l<=2048) return "Lo-res / double lo-res";
     if (n>=3 && !memcmp(b,"DGR",3)) return "DGR pixmap";
-    if (suffix(e->name,".PT3") || (n>=14 && (!memcmp(b,"ProTracker 3.",13) || !memcmp(b,"Vortex Tracker",14))))
+    if ((t!=4 && suffix(e->name,".PT3")) || (n>=14 && (!memcmp(b,"ProTracker 3.",13) || !memcmp(b,"Vortex Tracker",14))))
         return "ProTracker 3 music";
     if ((t==0xD5 && e->aux==0xD0E7) || suffix(e->name,".ED") || (t==6 && e->name[0]=='M' && e->name[1]=='.')) {
         unsigned char result;

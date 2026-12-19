@@ -477,6 +477,14 @@ class MerlinIdentification(unittest.TestCase):
     def test_both_cpus(self):
         if not shutil.which('cl65') or not shutil.which('sim65'):self.skipTest('cc65 unavailable')
         for cpu,target in (('6502','sim6502'),('65c02','sim65c02')):
-            exe=self.p/target;self.compile(exe,target,cpu);self.cases(exe);self.visicalc_cases(exe);self.originals(exe);self.printshop_cases(exe);self.movie_cases(exe);self.pcs_cases(exe);self.dpc_cases(exe);self.multiscr_cases(exe);self.mouse_bin_cases(exe);self.multiplan_bin_cases(exe);self.lisa_bin_cases(exe);self.sc_bin_cases(exe);self.arlequin_bin_cases(exe);self.macpaint_cases(exe);self.open_metadata_cases(exe);self.basint_cases(exe);self.lisa4_cases(exe)
+            exe=self.p/target;self.compile(exe,target,cpu);self.cases(exe);self.visicalc_cases(exe);self.printshop_cases(exe);self.movie_cases(exe);self.pcs_cases(exe);self.dpc_cases(exe);self.multiscr_cases(exe);self.mouse_bin_cases(exe);self.multiplan_bin_cases(exe);self.lisa_bin_cases(exe);self.sc_bin_cases(exe);self.arlequin_bin_cases(exe);self.macpaint_cases(exe);self.open_metadata_cases(exe);self.basint_cases(exe);self.lisa4_cases(exe)
+
+    def test_merlin_corpus_both_cpus(self):
+        # The optional disk must never skip the synthetic cases above.
+        if not shutil.which('cl65') or not shutil.which('sim65'):self.skipTest('cc65 unavailable')
+        for cpu,target in (('6502','sim6502'),('65c02','sim65c02')):
+            exe=self.p/target
+            self.compile(exe,target,cpu)
+            self.originals(exe)
 
 if __name__=='__main__':unittest.main()

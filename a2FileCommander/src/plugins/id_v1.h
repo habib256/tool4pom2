@@ -71,6 +71,16 @@ static unsigned char movie_content(void){
 }
 static const char* extra_v1(void){
  unsigned int i;unsigned char t=e->type;
+#ifdef A2FC_VIEWER
+ /* Explicit ProDOS types outrank suffixes. INT stays in the source
+  * detector for LISA, S-C and Merlin before the BASIC fallback. */
+ if(!id_dos && n){
+  if(t==0xFF)return known("ProDOS system program","DISASM");
+  if(t==0xFC)return known("Applesoft BASIC","BASLIST");
+  if(t==0x1A)return known("AppleWorks word","AWP");
+  if(t==0x19 || t==0x1B)return known(t==0x19?"AppleWorks data":"AppleWorks spreadsheet","AWDATA");
+ }
+#endif
  /* MacBinary has a concrete MacPaint type field. Do not infer a raw
   * picture from a zero version word; the full reader checks every row. */
  if(!id_dos && (t==6 || !t) && n>=128 && !b[0] &&
