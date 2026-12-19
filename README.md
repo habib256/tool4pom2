@@ -43,6 +43,7 @@ make                 # quatre images dans a2FileCommander/dist/
 make Viewer          # uniquement les deux Viewer
 make DiskTools       # uniquement les deux DiskTools
 make test            # lecteurs, fichiers et formatage sur volumes jetables
+make test-merlin     # détection et lecture Merlin sur hôte, 6502 et 65C02
 ```
 
 Le banc POM2 utilise macOS, les ports locaux 6739, 6741 et 6835 et `$POM2_ROOT/build/libpom2_core.a` déjà compilée. Par défaut, `POM2_ROOT` vaut `~/src/pom2`.
@@ -52,7 +53,9 @@ Les tests tournent sur les deux architectures. Ils utilisent uniquement des copi
 - DiskTools copie avec remplacement, déplace, annule une suppression puis en confirme une autre. Le banc relit les dossiers et les fichiers après l’arrêt de POM2 et vérifie la structure ProDOS.
 - Le banc FORMAT contrôle la protection du disque de démarrage, les confirmations, le changement de disquette, la protection en écriture et le formatage de la RAM, d’une disquette et d’un disque de 65 535 blocs. Il relit les répertoires et les cartes des blocs libres. Il ne simule pas de coupure électrique.
 
-Pour tester les détecteurs indépendamment de POM2, lancez `python3 a2FileCommander/tools/test_merlin_ident.py`. Deux tests nécessitent une image locale de Merlin, les essais synthétiques restent disponibles sans cette image.
+La cible `make test-merlin` nécessite `cl65` et `sim65`. Au premier lancement, elle récupère [Merlin-8 DOS 3.3 chez Asimov](https://www.apple.asimov.net/images/programming/assembler/merlin/MERLIN-8_DOS33.dsk) dans `~/.cache/a2fc/asimov_corpus/raw/images/programming/assembler/merlin/`. Elle vérifie la taille et la somme SHA-256 à chaque lancement et refuse de remplacer une copie différente. Les exécutions suivantes fonctionnent hors ligne.
+
+Sur les neuf fichiers texte de la disquette, huit doivent être reconnus comme sources ou macros Merlin. Le neuvième, `PI.NAMES`, doit conserver le lecteur par défaut. La commande vérifie aussi la lecture DOS et les erreurs de catalogue.
 
 ## Origine
 
