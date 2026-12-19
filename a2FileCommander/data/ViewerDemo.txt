@@ -9,7 +9,12 @@ Try these examples in DEMO
   DOCUMENTS/LETTER        AppleWorks document
   PICTURES/ALBUM/TIGER    HGR picture (arrows to browse the album)
   DOCUMENTS/BUDGET.VC     VisiCalc worksheet
-  MUSIC                   Music files for different Apple II sound devices
+  MUSIC/DEMO.AYS          MBTracker demo, three voices
+  MUSIC/ECHOES.AYS        Six voices on both Mockingboard chips
+  MUSIC/WG.AYS            Wargalaga II soundtrack
+
+AYS v1 (up to 4096 bytes) needs a Mockingboard. Press P to pause or
+resume, R to restart and ESC to return to the panels.
 
 Use DiskTools to extract archives or modify files. Back up /RAM before
 using a reader that needs auxiliary memory.

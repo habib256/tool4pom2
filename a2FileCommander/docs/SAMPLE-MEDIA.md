@@ -30,7 +30,7 @@ lu par DUET : sur la Mockingboard si elle est présente, sinon au haut-parleur
 par le lecteur amélioré d'Alex Patalenski. Voir le manuel, « Electric Duet ».
 
 PT3 est disponible pour `AUTUMN.PT3` (restauré dans `/SAMPLE.MEDIA`) et pour
-le corpus ZX Spectrum dans [`media/pt3/MUSIC/`](../media/pt3/MUSIC/) : trois
+le corpus ZX Spectrum dans [`media/pt3/MUSIC/`](https://github.com/habib256/tool4pom2/tree/54ed3cec78a77d92095e09af64b9fe746a8e5f05/a2FileCommander/media/pt3/MUSIC/) : trois
 voix Mockingboard, lecture au premier plan, pause/reprise et arrêt à la fin
 du morceau ou par Escape. Depuis le 2026-10-03, un module seul de 32 Ko au
 plus est joué par le lecteur de GROUiK, moteur et module en mémoire
@@ -58,6 +58,15 @@ lecteur s'il tient dans 65 535 octets et passe les contrôles d'en-tête.
 
 ## Modules PT3 ZX Spectrum (12 septembre 2026)
 
+Les huit exemples de base sont fournis. Pour rejouer les tests avec le corpus complet depuis un clone contenant l’historique, exécutez depuis la racine de tool4pom2 dans un terminal Unix
+
+```sh
+corpus=$(mktemp -d)
+git archive 54ed3cec78a77d92095e09af64b9fe746a8e5f05 a2FileCommander/media/pt3 | tar -x -C "$corpus"
+A2FC_PT3_CORPUS="$corpus/a2FileCommander/media/pt3" python3 a2FileCommander/tools/test_ppt3_engine.py
+```
+
+
 Le corpus ProTracker 3 / Vortex Tracker, trois voix AY, a été téléchargé
 depuis ZX-Art (9 644 fiches PT3) et des archives auteurs zxtunes, puis
 filtré avec le même contrôle que le chargeur A2FC (`valid()` dans
@@ -67,9 +76,9 @@ ou `Vortex Tracker`, tables 0–3 (table 1 seule pour les modules antérieurs
 différés multiples sur une même note. **5 507** modules distincts restent,
 rangés par artiste (noms ProDOS, 15 caractères) :
 
-- hôte : [`media/pt3/MUSIC/<ARTISTE>/`](../media/pt3/MUSIC/)
+- hôte : [`media/pt3/MUSIC/<ARTISTE>/`](https://github.com/habib256/tool4pom2/tree/54ed3cec78a77d92095e09af64b9fe746a8e5f05/a2FileCommander/media/pt3/MUSIC/)
 - volume : `/GISTDATA/MUSIC/<ARTISTE>/` (449 dossiers)
-- index des sources : [`media/pt3/MUSIC/SOURCES.TXT`](../media/pt3/MUSIC/SOURCES.TXT)
+- index des sources : [`media/pt3/MUSIC/SOURCES.TXT`](https://github.com/habib256/tool4pom2/blob/54ed3cec78a77d92095e09af64b9fe746a8e5f05/a2FileCommander/media/pt3/MUSIC/SOURCES.TXT)
 
 `AUTUMN.PT3` (4 461 octets, table ST) est de nouveau dans
 `/SAMPLE.MEDIA` ; le même fichier se trouve aussi sous `KENOTRON`

@@ -46,6 +46,10 @@ static const char* extra(void){
   * in its first bytes (Graphics Magician, Merlin, code) must not take a
   * picture away from IMAGE. A FOT already goes there from identify(). */
  c=e->type;
+#ifdef A2FC_VIEWER
+ if(!id_dos && (c==6 || !c) && n>=20 && !memcmp(b,"AYS\1",4))
+  return known("MBTracker AYS v1","AYS");
+#endif
  if(c==6){
   k=e->aux;
   if(k==0x1DF0 && !sz.w[1] && sz.w[0]==8720)return known("Movie Maker shape sheet","IMAGE");

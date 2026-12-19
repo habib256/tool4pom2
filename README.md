@@ -1,5 +1,14 @@
 # tool4pom2
 
+## Applications Apple II
+
+| Application | Image de démarrage | WOZ |
+| --- | --- | --- |
+| [Logo](logo) · programmation et dessin avec la tortue | [LOGO.dsk](images/LOGO.dsk) | [LOGO.woz](images/woz/LOGO.woz) |
+| [MBTracker](mbtracker) · composition sur Mockingboard | [MBTRACKER.po](images/MBTRACKER.po) | [MBTRACKER.woz](images/woz/MBTRACKER.woz) |
+
+## A2FileCommander
+
 Deux éditions natives d’**A2FileCommander** pour Apple II et [POM2](https://github.com/habib256/pom2). Chaque image ProDOS démarre directement sur deux panneaux. Il faut 128 Ko de RAM et 80 colonnes.
 
 | Édition | 6502 · clavier | 65C02 · clavier et souris |
@@ -15,6 +24,7 @@ Le panneau droit ouvre `DEMO`. Appuyez sur **Tab**, choisissez un dossier avec l
 
 | Fichier | Résultat attendu |
 | --- | --- |
+| `MUSIC/ECHOES.AYS` | [Musique AYS](ays) à six voix sur Mockingboard |
 | `PROGRAMS/HELLO` | Listing Applesoft |
 | `PICTURES/ALBUM/TIGER` | Image HGR, flèches pour parcourir l’album |
 | `DOCUMENTS/LETTER` | Document AppleWorks |
@@ -39,14 +49,20 @@ Les deux éditions partagent le code dans [a2FileCommander](a2FileCommander). [L
 Il faut Make, Python 3, cc65 2.19 dans le PATH pour le 65C02 et [cc65 e11fb5c](https://github.com/cc65/cc65/tree/e11fb5c) pour le 6502. Installez ce dernier dans `~/opt/cc65-head` ou indiquez son préfixe avec `CC65_HEAD`.
 
 ```sh
-make                 # quatre images dans a2FileCommander/dist/
+make                 # A2FC dans a2FileCommander/dist/, Logo et MBTracker dans images/
+make sdk             # préparer les dépendances partagées
+make logo
+make mbtracker
+make test-apps       # Logo, MBTracker, exemples AYS et images WOZ
 make Viewer          # uniquement les deux Viewer
 make DiskTools       # uniquement les deux DiskTools
 make test            # lecteurs, fichiers et formatage sur volumes jetables
 make test-merlin     # détection et lecture Merlin sur hôte, 6502 et 65C02
 ```
 
-Le banc POM2 utilise macOS, les ports locaux 6739, 6741, 6743 et 6835 et `$POM2_ROOT/build/libpom2_core.a` déjà compilée. Par défaut, `POM2_ROOT` vaut `~/src/pom2`.
+La première compilation de Viewer, Logo ou MBTracker récupère avec Git le kit Apple II et les sources musicales de Wargalagaii à une [révision fixe de pom2games](https://github.com/habib256/pom2games/tree/1f61b49e52881bcd6ae5341ff7495d84c2a922e4). Le script utilise Python 3.9 ou supérieur, conserve les dépendances dans `.sdk/` et crée le lien local `dev`. Pour compiler hors ligne, indiquez un dépôt local contenant cette révision avec `POM2GAMES_SOURCE=/chemin/absolu/pom2games make sdk`.
+
+Le banc POM2 utilise macOS, les ports locaux 6739, 6741, 6743, 6745 et 6835 et `$POM2_ROOT/build/libpom2_core.a` déjà compilée. Par défaut, `POM2_ROOT` vaut `~/src/pom2`.
 Les tests tournent sur les deux architectures. Ils utilisent uniquement des copies temporaires des images de démarrage et des volumes de travail créés pour chaque session.
 
 - Viewer ouvre les fichiers SYS, BASIC et HGR, identifie des formats à extension trompeuse et contrôle la lecture MCS. Les volumes sont comparés octet par octet après la session.
@@ -57,6 +73,8 @@ Les tests tournent sur les deux architectures. Ils utilisent uniquement des copi
 La cible `make test-merlin` nécessite `cl65` et `sim65`. Au premier lancement, elle récupère [Merlin-8 DOS 3.3 chez Asimov](https://www.apple.asimov.net/images/programming/assembler/merlin/MERLIN-8_DOS33.dsk) dans `~/.cache/a2fc/asimov_corpus/raw/images/programming/assembler/merlin/`. Elle vérifie la taille et la somme SHA-256 à chaque lancement et refuse de remplacer une copie différente. Les exécutions suivantes fonctionnent hors ligne.
 
 Sur les neuf fichiers texte de la disquette, huit doivent être reconnus comme sources ou macros Merlin. Le neuvième, `PI.NAMES`, doit conserver le lecteur par défaut. La commande vérifie aussi la lecture DOS et les erreurs de catalogue.
+
+Les [huit exemples PT3 et le corpus facultatif](a2FileCommander/docs/SAMPLE-MEDIA.md#modules-pt3-zx-spectrum-12-septembre-2026) restent disponibles pour tester le lecteur musical. Les anciennes images web se trouvent dans [l’historique d’A2FC](https://github.com/habib256/tool4pom2/tree/54ed3cec78a77d92095e09af64b9fe746a8e5f05/a2FileCommander/web).
 
 ## Origine
 

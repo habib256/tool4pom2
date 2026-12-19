@@ -104,7 +104,7 @@ BENCH_BOOT_NATIVE = BATCH NAV CATALOG OPEN COPY FORMAT HELP TEXT HEX DELETE RUN 
 # through struct A2fcApi. Lower-case source names, upper-case .PLG on disk.
 # A header written `PLUGIN_MAGIC, OVERLAY_BIG,` (one line) is linked as a big
 # overlay ($1B00-$3FFF); `PLUGIN_MAGIC, 0,` as a small one.
-XPLUGINS = $(sort $(basename $(notdir $(wildcard $(SRC)/plugins/*.c))))
+XPLUGINS = $(filter-out ays,$(sort $(basename $(notdir $(wildcard $(SRC)/plugins/*.c)))))
 include config/800k.mk
 XPLG800 = $(patsubst %,$(BUILD)/%.PLG,$(XPLUGINS800))
 # Overlays in the historical compact BOOT regression fixture.
@@ -121,7 +121,7 @@ CCDEFS =
 endif
 # These overlays reserve $3000-$3FFF for scratch (FIND: $3100-$3FFF): code AND BSS must
 # stop before their scratch area. ld65 enforces that boundary at link time.
-XPLUGINS_SCRATCH = music bootblk find goto favrun mdview wipe dgrview fixtypes
+XPLUGINS_SCRATCH = ays music bootblk find goto favrun mdview wipe dgrview fixtypes
 # MCS: code+BSS below $3680, normalized song at $3680-$3F7F.
 # DOSMCS/MCSIMPORT: code below $3700, BSS/handoff at $0C00-$0FFF, one FILE.
 # MCSPLAY: code+BSS below $3700. Canonical song at $3700-$3FFF.
@@ -212,6 +212,7 @@ $(CODE): $(SRC)/plugins/applesoft_tokens.h $(SRC)/plugins/file_install.h $(SRC)/
 
 # -- The service-table overlays ---------------------------------------------
 
+$(BUILD)/ays.PLG: ../dev/lib/apple2/aysong.asm
 $(BUILD)/dosput.PLG: $(SRC)/plugins/doswrite.c
 $(BUILD)/favrun.PLG: $(SRC)/plugins/goto.c
 $(BUILD)/dosbas.PLG $(BUILD)/dosint.PLG: $(SRC)/plugins/intbasic.c
@@ -374,7 +375,7 @@ ifneq ($(EDITION),)
 .PHONY: edition
 edition: $(TWOMG)
 $(TWOMG): $(STAGE_DEPS) $(addprefix $(BUILD)/,$(addsuffix .PLG,$(PLUGIN_SET))) data/$(EDITION).txt config/editions.mk \
-          $(if $(filter Viewer,$(EDITION)),$(PPT3) $(FANTA) $(TAKE1) tools/stage_demo.py data/ViewerDemo.txt $(wildcard tools/mkdemo*.py) $(wildcard data/IMGHGR/*),data/BASIC.SYSTEM.SYS data/INTBASIC.SYSTEM.SYS) | $(DIST)
+          $(if $(filter Viewer,$(EDITION)),$(PPT3) $(FANTA) $(TAKE1) tools/stage_demo.py data/ViewerDemo.txt $(wildcard ../ays/*.AYS) $(wildcard tools/mkdemo*.py) $(wildcard data/IMGHGR/*),data/BASIC.SYSTEM.SYS data/INTBASIC.SYSTEM.SYS) | $(DIST)
 	$(call stage,$(NATIVE_SET),$(PLUGIN_SET))
 	cp data/$(EDITION).txt $(STAGE)/A2FILE/A2FILE.HELP.TXT
 ifeq ($(EDITION),Viewer)
@@ -384,6 +385,7 @@ ifeq ($(EDITION),Viewer)
 	cp $(TAKE1) $(STAGE)/A2FILE/TAKE1.SYSTEM.SYS
 	python3 tools/stage_demo.py $(STAGE)/DEMO
 	cp data/ViewerDemo.txt $(STAGE)/DEMO/README.TXT
+	cp ../ays/*.AYS $(STAGE)/DEMO/MUSIC/
 else
 	cp data/BASIC.SYSTEM.SYS data/INTBASIC.SYSTEM.SYS data/RECOVER.TXT $(STAGE)/
 endif

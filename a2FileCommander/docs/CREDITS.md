@@ -169,11 +169,10 @@ The DOS 3.3 disk boots on Apple's DOS 3.3 tracks 0-2
 URL: [ProDOS 8](https://prodos8.com/) · [INTBASIC.SYSTEM](https://github.com/a2stuff/intbasic)
 
 **ZX Spectrum PT3 modules**
-`media/pt3/` keeps eight starting modules and 5,507 ProTracker 3 modules
-by their ZX Spectrum composers, downloaded from ZX-Art and zxtunes.com, for
-the PT3 tests and the media volume; they are not on the distribution
-disks. `media/pt3/MUSIC/SOURCES.TXT` names the author, title and source of
-each one, and [SAMPLE-MEDIA.md](SAMPLE-MEDIA.md) the eight others.
+The eight examples in `media/pt3/` and the [optional archive of 5,507 modules](https://github.com/habib256/tool4pom2/tree/54ed3cec78a77d92095e09af64b9fe746a8e5f05/a2FileCommander/media/pt3/MUSIC)
+come from ZX-Art and zxtunes.com. The archive's [source index](https://github.com/habib256/tool4pom2/blob/54ed3cec78a77d92095e09af64b9fe746a8e5f05/a2FileCommander/media/pt3/MUSIC/SOURCES.TXT)
+credits each composer. [SAMPLE-MEDIA.md](SAMPLE-MEDIA.md) credits the eight
+examples and explains how to run tests with the full archive.
 
 **POM2 — Arnaud Verhille**
 Separate emulator project used for repeatable Apple IIe, //c and disk-device
